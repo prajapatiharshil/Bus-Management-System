@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "City Transit Authority",
+    "slug": "city-transit-authority",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "entryPoint": "index.js",
+    "icon": "./public/pwa-512x512.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./public/pwa-512x512.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.citytransitauthority.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./public/pwa-512x512.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.citytransitauthority.app",
+      "versionCode": 1
+    },
+    "web": {
+      "favicon": "./public/favicon.ico"
+    },
+    "scheme": "city-transit-authority",
+    "extra": {
+      "eas": {
+        "projectId": "fd9969f6-8864-44d6-a84e-e7897149b312"
+      }
+    }
+  }
+}
