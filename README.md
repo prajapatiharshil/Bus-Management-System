@@ -1,73 +1,93 @@
-# Welcome to your Lovable project
+# 🚌 Smart Bus Tracking & Management System
 
-## Project info
+## 📌 Overview
+A unified smart transportation platform designed to improve public bus services using real-time tracking, digital ticketing, crowd insights, and data-driven analytics. The system connects passengers, conductors, drivers, depot managers, and transport authorities on a single platform.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+---
 
-## How can I edit this code?
+## ❗ Problem Statement
+Public bus systems lack live tracking, accurate arrival times, crowd visibility, and digital ticketing. Manual operations lead to delays, overcrowding, revenue leakage, and limited data for planning and decision-making.
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## 💡 Solution
+A cloud-based system built with **React Native + Expo** and **Firebase (Firestore)** that provides real-time visibility, efficient operations, and actionable insights for all stakeholders.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## 🚀 Key Features
 
-**Use your preferred IDE**
+### Passenger App
+- Live bus tracking with accurate ETA  
+- Crowd level visibility at bus stops  
+- Nearby and alternate bus suggestions  
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Conductor App
+- Real-time passenger count by stop  
+- Digital ticket generation  
+- Multiple payment options (UPI, card, wallet, cash)  
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Driver App
+- Complete trip route with all stops  
+- SOS emergency feature  
+- Dynamic route optimization  
+- Earnings dashboard  
 
-Follow these steps:
+### Depot Manager Dashboard
+- Manage buses, routes, drivers, and conductors  
+- Assign trips and monitor operations  
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Transport Authority Portal
+- Bus and route performance analytics  
+- Revenue tracking and reports  
+- Data-driven transport planning  
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+---
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 🧱 Architecture Highlights
+- Single codebase for Android, iOS, and Web  
+- Real-time updates using Firestore listeners  
+- Role-based access using Firebase Authentication  
+- Serverless and scalable cloud architecture  
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+---
 
-**Edit a file directly in GitHub**
+## 🛠️ Tech Stack
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+**Frontend**
+- React Native + Expo  
+- Expo Router  
 
-**Use GitHub Codespaces**
+**Backend (Firebase)**
+- Firebase Authentication  
+- Cloud Firestore  
+- Cloud Functions  
+- Firebase Cloud Messaging  
+- Firebase Hosting  
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+**Integrations**
+- Google Maps (location & navigation)  
+- Digital payment gateways (UPI, cards, wallets)  
 
-## What technologies are used for this project?
+---
 
-This project is built with:
+## 📊 Innovation & Impact
+- Real-time crowd tracking, not just bus location  
+- Reduced waiting time and overcrowding  
+- Improved punctuality using dynamic routing  
+- Transparent digital ticketing reduces revenue loss  
+- Centralized analytics for smarter decisions  
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+---
 
-## How can I deploy this project?
+## 🔮 Future Scope
+- IoT-based passenger counting sensors  
+- Bus health monitoring and predictive maintenance  
+- Lost and found portal for passengers  
+- AI-based demand and route prediction  
+- CCTV and smart city infrastructure integration  
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+---
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 🏆 Conclusion
+This project solves real-world urban mobility problems using modern mobile and cloud technologies. It is scalable, practical, and aligned with smart city and digital public infrastructure goals.
