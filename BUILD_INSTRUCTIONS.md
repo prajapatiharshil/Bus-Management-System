@@ -73,3 +73,5 @@ If you encounter issues:
 3. Ensure all dependencies are installed: `npm install`
 4. Try clearing cache: `expo start --clear`
 
+
+

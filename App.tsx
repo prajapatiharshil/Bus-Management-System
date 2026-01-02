@@ -8,6 +8,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useEffect } from 'react';
 import './src/index.css';
 
+// Firebase imports
+import { initializeDatabase } from './src/lib/firebaseService';
+import { useAuthStore } from './src/store/authStore';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Text } from 'react-native';
+
 // Pages
 import Index from './src/pages/Index';
 import Login from './src/pages/Login';
@@ -29,20 +35,29 @@ import Passengers from './src/pages/conductor/Passengers';
 import Revenue from './src/pages/conductor/Revenue';
 import VerifyTicket from './src/pages/conductor/VerifyTicket';
 import DepotDashboard from './src/pages/depot/DepotDashboard';
-import Fleet from './src/pages/depot/Fleet';
+import Bus from './src/pages/depot/Bus';
+import Route from './src/pages/depot/Route';
 import Staff from './src/pages/depot/Staff';
 import Maintenance from './src/pages/depot/Maintenance';
 import Analytics from './src/pages/depot/Analytics';
 import AuthorityDashboard from './src/pages/authority/AuthorityDashboard';
+import AuthorityLiveTracking from './src/pages/authority/LiveTracking';
+import AuthorityAssignments from './src/pages/authority/Assignments';
+import AuthorityBooking from './src/pages/authority/Booking';
+import AuthorityReports from './src/pages/authority/Reports';
 import { ProtectedRoute } from './src/components/ProtectedRoute';
-import { useAuthStore } from './src/store/authStore';
 
 const Stack = createNativeStackNavigator();
 const queryClient = new QueryClient();
 
 function AuthRedirect() {
-  const { isAuthenticated, user } = useAuthStore();
+  const { isAuthenticated, user, checkAuthState } = useAuthStore();
   const navigation = useNavigation();
+  
+  useEffect(() => {
+    // Check authentication state on component mount
+    checkAuthState();
+  }, [checkAuthState]);
   
   useEffect(() => {
     if (isAuthenticated && user) {
@@ -98,6 +113,38 @@ function ProtectedAuthorityDashboard() {
   return (
     <ProtectedRoute allowedRoles={['authority']}>
       <AuthorityDashboard />
+    </ProtectedRoute>
+  );
+}
+
+function ProtectedAuthorityLiveTracking() {
+  return (
+    <ProtectedRoute allowedRoles={['authority']}>
+      <AuthorityLiveTracking />
+    </ProtectedRoute>
+  );
+}
+
+function ProtectedAuthorityAssignments() {
+  return (
+    <ProtectedRoute allowedRoles={['authority']}>
+      <AuthorityAssignments />
+    </ProtectedRoute>
+  );
+}
+
+function ProtectedAuthorityBooking() {
+  return (
+    <ProtectedRoute allowedRoles={['authority']}>
+      <AuthorityBooking />
+    </ProtectedRoute>
+  );
+}
+
+function ProtectedAuthorityReports() {
+  return (
+    <ProtectedRoute allowedRoles={['authority']}>
+      <AuthorityReports />
     </ProtectedRoute>
   );
 }
@@ -243,8 +290,14 @@ export default function App() {
               />
               
               <Stack.Screen 
-                name="Fleet" 
-                component={Fleet}
+                name="Bus" 
+                component={Bus}
+                options={{ headerShown: false }}
+              />
+              
+              <Stack.Screen 
+                name="Route" 
+                component={Route}
                 options={{ headerShown: false }}
               />
               
@@ -269,6 +322,30 @@ export default function App() {
               <Stack.Screen 
                 name="Authority"
                 component={ProtectedAuthorityDashboard}
+                options={{ headerShown: false }}
+              />
+              
+              <Stack.Screen 
+                name="AuthorityLiveTracking"
+                component={ProtectedAuthorityLiveTracking}
+                options={{ headerShown: false }}
+              />
+              
+              <Stack.Screen 
+                name="AuthorityAssignments"
+                component={ProtectedAuthorityAssignments}
+                options={{ headerShown: false }}
+              />
+              
+              <Stack.Screen 
+                name="AuthorityBooking"
+                component={ProtectedAuthorityBooking}
+                options={{ headerShown: false }}
+              />
+              
+              <Stack.Screen 
+                name="AuthorityReports"
+                component={ProtectedAuthorityReports}
                 options={{ headerShown: false }}
               />
               

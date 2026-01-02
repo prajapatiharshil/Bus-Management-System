@@ -22,7 +22,7 @@ export default function IssueTicket() {
   const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>();
   const { buses, routes } = useBusStore();
   const assignedBus = buses[0];
-  const assignedRoute = routes.find(r => r.name === assignedBus.routeName) || routes[0];
+  const assignedRoute = assignedBus ? routes.find(r => r.name === assignedBus.routeName) || routes[0] : routes[0];
   const [fromStop, setFromStop] = useState(assignedRoute.stops[0]?.id || '');
   const [toStop, setToStop] = useState(assignedRoute.stops[1]?.id || '');
   const [paymentMethod, setPaymentMethod] = useState('cash');
@@ -40,7 +40,7 @@ export default function IssueTicket() {
   const paymentMethods = [
     { id: 'cash', icon: 'cash', label: 'Cash', color: colors.success[500] },
     { id: 'card', icon: 'credit-card', label: 'Card', color: colors.role.depot },
-    { id: 'app', icon: 'smartphone', label: 'App', color: colors.info[500] },
+    { id: 'app', icon: 'cellphone', label: 'App', color: colors.info[500] },
   ];
 
   return (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { useNavigation, CommonActions } from '@react-navigation/native';
 import type { NavigationProp } from '@react-navigation/native';
@@ -11,6 +11,8 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { PremiumButton } from '@/components/ui/PremiumButton';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { useBusStore } from '@/store/busStore';
+import { useAuthStore } from '@/store/authStore';
+import { dbService } from '@/lib/firebaseService';
 import { colors, spacing, borderRadius, fontSize, fontWeight } from '@/theme';
 
 const dashboardColors = {
@@ -24,18 +26,32 @@ const dashboardColors = {
   accent: '#14b8a6',
 };
 
-const recentTickets = [
-  { id: 't1', from: 'Central Station', to: 'Tech Park', fare: 2.50, time: '5 min ago', type: 'cash' },
-  { id: 't2', from: 'City Hall', to: 'University Ave', fare: 1.75, time: '12 min ago', type: 'card' },
-  { id: 't3', from: 'Tech Park', to: 'Medical Center', fare: 2.00, time: '18 min ago', type: 'app' },
-  { id: 't4', from: 'Central Station', to: 'Riverside Terminal', fare: 3.50, time: '25 min ago', type: 'cash' },
-];
+
 
 export default function ConductorDashboard() {
   const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>();
+  const { user } = useAuthStore();
   const { buses, routes } = useBusStore();
   const assignedBus = buses[0];
-  const [passengerCount, setPassengerCount] = useState(assignedBus.currentPassengers);
+  const [passengerCount, setPassengerCount] = useState(assignedBus?.currentPassengers || 0);
+  const [tickets, setTickets] = useState<any[]>([]);
+  
+  useEffect(() => {
+    const fetchTickets = async () => {
+      if (assignedBus) {
+        try {
+          // Get tickets for the assigned bus route
+          const allTickets = await dbService.tickets.getAll();
+          const busTickets = allTickets.filter(ticket => ticket.busId === assignedBus.id);
+          setTickets(busTickets);
+        } catch (error) {
+          console.error('Error fetching tickets:', error);
+        }
+      }
+    };
+    
+    fetchTickets();
+  }, [assignedBus]);
 
 
   const getPaymentIcon = (type: string) => {
@@ -45,7 +61,7 @@ export default function ConductorDashboard() {
       case 'card':
         return 'credit-card';
       case 'app':
-        return 'smartphone';
+        return 'cellphone';
       default:
         return 'cash';
     }
@@ -79,10 +95,10 @@ export default function ConductorDashboard() {
             </Text>
             <View style={styles.busInfoRow}>
               <Text style={[styles.busNumber, { color: dashboardColors.textPrimary }]} numberOfLines={1}>
-                {assignedBus.number}
+                {assignedBus?.number || 'No bus assigned'}
               </Text>
               <Text style={[styles.busInfoText, { color: dashboardColors.textSecondary }]} numberOfLines={1}>
-                {assignedBus.routeName}
+                {assignedBus?.routeName || 'No route assigned'}
               </Text>
             </View>
           </View>
@@ -119,7 +135,7 @@ export default function ConductorDashboard() {
             </View>
             <View style={styles.statContent}>
               <Text style={[styles.statValue, { color: dashboardColors.textPrimary }]}>
-                {passengerCount}/{assignedBus.capacity}
+                {passengerCount}/{assignedBus?.capacity || 0}
               </Text>
               <Text style={[styles.statLabel, { color: dashboardColors.textSecondary }]}>Passengers</Text>
             </View>
@@ -174,13 +190,13 @@ export default function ConductorDashboard() {
               <View style={styles.counterDisplay}>
                 <Text style={[styles.counterValue, { color: dashboardColors.textPrimary }]}>{passengerCount}</Text>
                 <Text style={[styles.counterLabel, { color: dashboardColors.textSecondary }]}>
-                  of {assignedBus.capacity} seats
+                  of {assignedBus?.capacity || 0} seats
                 </Text>
               </View>
 
               <TouchableOpacity
                 style={[styles.counterButton, { backgroundColor: `${colors.success[500]}20`, borderColor: colors.success[500] }]}
-                onPress={() => setPassengerCount(Math.min(assignedBus.capacity, passengerCount + 1))}
+                onPress={() => setPassengerCount(Math.min(assignedBus?.capacity || 0, passengerCount + 1))}
               >
                 <Feather name="plus" size={32} color={colors.success[500]} />
               </TouchableOpacity>
@@ -192,10 +208,10 @@ export default function ConductorDashboard() {
                 <Text style={[styles.capacityLabel, { color: dashboardColors.textSecondary }]}>Capacity</Text>
                 <Text style={[
                   styles.capacityPercent,
-                  { color: passengerCount / assignedBus.capacity > 0.8 ? colors.error[500] : 
-                          passengerCount / assignedBus.capacity > 0.6 ? colors.warning[500] : colors.success[500] }
+                  { color: assignedBus?.capacity && passengerCount / assignedBus?.capacity > 0.8 ? colors.error[500] : 
+                          assignedBus?.capacity && passengerCount / assignedBus?.capacity > 0.6 ? colors.warning[500] : colors.success[500] }
                 ]}>
-                  {Math.round((passengerCount / assignedBus.capacity) * 100)}%
+                  {assignedBus?.capacity ? Math.round((passengerCount / assignedBus?.capacity) * 100) + '%' : '0%'}
                 </Text>
               </View>
               <View style={[styles.progressBarContainer, { backgroundColor: 'rgba(255, 255, 255, 0.1)' }]}>
@@ -203,9 +219,9 @@ export default function ConductorDashboard() {
                   style={[
                     styles.progressBar,
                     {
-                      width: `${(passengerCount / assignedBus.capacity) * 100}%`,
-                      backgroundColor: passengerCount / assignedBus.capacity > 0.8 ? colors.error[500] :
-                                      passengerCount / assignedBus.capacity > 0.6 ? colors.warning[500] : colors.success[500]
+                      width: `${assignedBus?.capacity ? (passengerCount / assignedBus?.capacity) * 100 : 0}%`,
+                      backgroundColor: assignedBus?.capacity && passengerCount / assignedBus?.capacity > 0.8 ? colors.error[500] :
+                                      assignedBus?.capacity && passengerCount / assignedBus?.capacity > 0.6 ? colors.warning[500] : colors.success[500]
                     }
                   ]}
                 />
@@ -223,9 +239,9 @@ export default function ConductorDashboard() {
             </View>
             
             <View style={styles.nextStopInfo}>
-              <Text style={[styles.nextStopName, { color: dashboardColors.textPrimary }]}>{assignedBus.nextStop.name}</Text>
+              <Text style={[styles.nextStopName, { color: dashboardColors.textPrimary }]}>{assignedBus?.nextStop?.name || 'No stop assigned'}</Text>
               <Text style={[styles.nextStopEta, { color: colors.warning[500] }]}>
-                Arriving in {assignedBus.eta} minutes
+                Arriving in {assignedBus?.eta || 0} minutes
               </Text>
             </View>
 
@@ -233,13 +249,13 @@ export default function ConductorDashboard() {
               <View style={styles.nextStopStatItem}>
                 <Text style={[styles.nextStopStatLabel, { color: dashboardColors.textSecondary }]}>Passengers Waiting</Text>
                 <Text style={[styles.nextStopStatValue, { color: dashboardColors.textPrimary }]}>
-                  {assignedBus.nextStop.passengersWaiting}
+                  {assignedBus?.nextStop?.passengersWaiting || 0}
                 </Text>
               </View>
               <View style={styles.nextStopStatItem}>
                 <Text style={[styles.nextStopStatLabel, { color: dashboardColors.textSecondary }]}>Available Seats</Text>
                 <Text style={[styles.nextStopStatValue, { color: colors.success[500] }]}>
-                  {assignedBus.capacity - passengerCount}
+                  {(assignedBus?.capacity || 0) - passengerCount}
                 </Text>
               </View>
             </View>
@@ -270,25 +286,27 @@ export default function ConductorDashboard() {
             </View>
             
             <View style={styles.ticketsList}>
-              {recentTickets.map((ticket) => (
+              {tickets.map((ticket) => (
                 <View key={ticket.id} style={[styles.ticketItem, { backgroundColor: 'rgba(255, 255, 255, 0.05)', borderColor: dashboardColors.cardBorder }]}>
                   <View style={styles.ticketItemLeft}>
-                    <View style={[styles.ticketIconContainer, { backgroundColor: `${getPaymentColor(ticket.type)}20` }]}>
+                    <View style={[styles.ticketIconContainer, { backgroundColor: `${getPaymentColor('app')}20` }]}>
                       <MaterialCommunityIcons 
-                        name={getPaymentIcon(ticket.type) as keyof typeof MaterialCommunityIcons.glyphMap} 
+                        name={getPaymentIcon('app') as keyof typeof MaterialCommunityIcons.glyphMap} 
                         size={16} 
-                        color={getPaymentColor(ticket.type)} 
+                        color={getPaymentColor('app')} 
                       />
                     </View>
                     <View style={styles.ticketInfo}>
                       <Text style={[styles.ticketRoute, { color: dashboardColors.textPrimary }]}>
-                        {ticket.from} → {ticket.to}
+                        {ticket.fromStop?.name || 'From'} → {ticket.toStop?.name || 'To'}
                       </Text>
-                      <Text style={[styles.ticketTime, { color: dashboardColors.textMuted }]}>{ticket.time}</Text>
+                      <Text style={[styles.ticketTime, { color: dashboardColors.textMuted }]}>
+                        {ticket.bookedAt ? new Date(ticket.bookedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : 'N/A'}
+                      </Text>
                     </View>
                   </View>
                   <Text style={[styles.ticketFare, { color: colors.success[500] }]}>
-                    ${ticket.fare.toFixed(2)}
+                    ${ticket.fare?.toFixed(2) || '0.00'}
                   </Text>
                 </View>
               ))}

@@ -53,7 +53,7 @@ export default function Passengers() {
             <View style={styles.cardHeaderInfo}>
               <Text style={[styles.cardTitle, { color: dashboardColors.textPrimary }]}>On Board</Text>
               <Text style={[styles.cardSubtitle, { color: dashboardColors.textSecondary }]}>
-                {assignedBus.currentPassengers} of {assignedBus.capacity} seats
+                {assignedBus?.currentPassengers || 0} of {assignedBus?.capacity || 0} seats
               </Text>
             </View>
           </View>
@@ -83,7 +83,7 @@ export default function Passengers() {
                 </View>
                 <View style={[styles.ticketTypeBadge, { backgroundColor: `${colors.success[500]}20` }]}>
                   <MaterialCommunityIcons 
-                    name={passenger.ticketType === 'cash' ? 'cash' : passenger.ticketType === 'card' ? 'credit-card' : 'smartphone'} 
+                    name={passenger.ticketType === 'cash' ? 'cash' : passenger.ticketType === 'card' ? 'credit-card' : 'cellphone'} 
                     size={16} 
                     color={colors.success[500]} 
                   />

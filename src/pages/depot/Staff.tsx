@@ -4,6 +4,8 @@ import type { NavigationProp } from '@react-navigation/native';
 import { MaterialCommunityIcons, FontAwesome5, Feather } from '@expo/vector-icons';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { colors, spacing, borderRadius, fontSize, fontWeight } from '@/theme';
+import { useBusStore } from '@/store/busStore';
+import { useEffect, useState } from 'react';
 
 const dashboardColors = {
   background: '#0f172a',
@@ -14,17 +16,50 @@ const dashboardColors = {
   textMuted: '#94a3b8',
 };
 
-const staffAttendance = [
-  { id: 1, name: 'Michael Chen', role: 'Driver', status: 'present', shift: '9:00 AM - 5:00 PM' },
-  { id: 2, name: 'David Kim', role: 'Driver', status: 'present', shift: '2:00 PM - 10:00 PM' },
-  { id: 3, name: 'Sarah Williams', role: 'Conductor', status: 'present', shift: '6:00 AM - 2:00 PM' },
-  { id: 4, name: 'Lisa Park', role: 'Conductor', status: 'absent', shift: '2:00 PM - 10:00 PM' },
-  { id: 5, name: 'Robert Johnson', role: 'Driver', status: 'late', shift: '2:00 PM - 10:00 PM' },
-];
 
 export default function Staff() {
   const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>();
-
+  const { buses, loadBusData } = useBusStore();  
+  
+  useEffect(() => {
+    loadBusData();
+  }, [loadBusData]);
+  
+  // Extract unique drivers and conductors from buses
+  const staffList = [];
+  
+  buses.forEach(bus => {
+    // Add driver if they exist and not already in the list
+    if (bus.driverId && bus.driverName) {
+      const existingDriver = staffList.find(staff => staff.id === bus.driverId);
+      if (!existingDriver) {
+        staffList.push({
+          id: bus.driverId,
+          name: bus.driverName,
+          role: 'Driver',
+          status: bus.status === 'active' ? 'on duty' : bus.status,
+          busNumber: bus.number,
+          route: bus.routeName
+        });
+      }
+    }
+    
+    // Add conductor if they exist and not already in the list
+    if (bus.conductorId && bus.conductorName) {
+      const existingConductor = staffList.find(staff => staff.id === bus.conductorId);
+      if (!existingConductor) {
+        staffList.push({
+          id: bus.conductorId,
+          name: bus.conductorName,
+          role: 'Conductor',
+          status: bus.status === 'active' ? 'on duty' : bus.status,
+          busNumber: bus.number,
+          route: bus.routeName
+        });
+      }
+    }
+  });
+  
   return (
     <DashboardLayout>
       <ScrollView 
@@ -50,19 +85,19 @@ export default function Staff() {
                 <MaterialCommunityIcons name="account-check" size={22} color="#fff" />
               </View>
               <Text style={[styles.cardTitle, { color: dashboardColors.textPrimary }]}>
-                Staff Attendance
+                Active Staff
               </Text>
             </View>
-            <TouchableOpacity style={styles.viewAllButton}>
+            <TouchableOpacity style={styles.viewAllButton} onPress={() => loadBusData()}>
               <Text style={[styles.viewAllText, { color: colors.info[500] }]} numberOfLines={1}>
-                View All
+                Refresh
               </Text>
-              <Feather name="arrow-right" size={16} color={colors.info[500]} />
+              <Feather name="refresh-cw" size={16} color={colors.info[500]} />
             </TouchableOpacity>
           </View>
 
           <View style={styles.staffList}>
-            {staffAttendance.map((staff) => (
+            {staffList.map((staff) => (
               <View key={staff.id} style={[styles.staffItem, { backgroundColor: 'rgba(255, 255, 255, 0.05)', borderColor: dashboardColors.cardBorder }]}>
                 <View style={styles.staffInfo}>
                   <View style={[
@@ -76,27 +111,35 @@ export default function Staff() {
                       {staff.name}
                     </Text>
                     <Text style={[styles.staffDetails, { color: dashboardColors.textMuted }]} numberOfLines={1}>
-                      {staff.role} | {staff.shift}
+                      {staff.role} | Bus: {staff.busNumber} | Route: {staff.route}
                     </Text>
                   </View>
                 </View>
                 <View style={[
                   styles.staffStatus,
-                  staff.status === 'present' 
+                  staff.status === 'active' || staff.status === 'on duty'
                     ? { backgroundColor: `${colors.success[500]}20` }
-                    : staff.status === 'absent'
+                    : staff.status === 'idle'
+                    ? { backgroundColor: `${colors.info[500]}20` }
+                    : staff.status === 'maintenance'
+                    ? { backgroundColor: `${colors.warning[500]}20` }
+                    : staff.status === 'breakdown'
                     ? { backgroundColor: `${colors.error[500]}20` }
                     : { backgroundColor: `${colors.warning[500]}20` }
                 ]}>
                   <Text style={[
                     styles.staffStatusText,
-                    staff.status === 'present' 
+                    staff.status === 'active' || staff.status === 'on duty'
                       ? { color: colors.success[500] }
-                      : staff.status === 'absent'
+                      : staff.status === 'idle'
+                      ? { color: colors.info[500] }
+                      : staff.status === 'maintenance'
+                      ? { color: colors.warning[500] }
+                      : staff.status === 'breakdown'
                       ? { color: colors.error[500] }
                       : { color: colors.warning[500] }
                   ]} numberOfLines={1}>
-                    {staff.status.charAt(0).toUpperCase() + staff.status.slice(1)}
+                    {staff.status === 'on duty' ? 'On Duty' : staff.status.charAt(0).toUpperCase() + staff.status.slice(1)}
                   </Text>
                 </View>
               </View>

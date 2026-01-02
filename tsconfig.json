@@ -20,7 +20,10 @@
     "skipLibCheck": true,
     "allowJs": true,
     "noUnusedLocals": false,
-    "strictNullChecks": false
+    "strictNullChecks": false,
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true
   },
+  "exclude": ["node_modules"],
   "extends": "expo/tsconfig.base"
 }

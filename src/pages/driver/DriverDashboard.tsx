@@ -26,7 +26,7 @@ const scheduleStops = [
 
 export default function DriverDashboard() {
   const { buses } = useBusStore();
-  const assignedBus = buses[0]; // Mock assigned bus
+  const assignedBus = buses[0];
   const [tripStatus, setTripStatus] = useState<'idle' | 'active' | 'paused'>('idle');
   const [showSOS, setShowSOS] = useState(false);
   const pulseAnim = new Animated.Value(1);
@@ -115,10 +115,10 @@ export default function DriverDashboard() {
           </View>
           <View style={styles.headerBottom}>
             <Text style={styles.subtitle}>
-              Bus: <Text style={styles.busNumber}>{assignedBus.number}</Text>
+              Bus: <Text style={styles.busNumber}>{assignedBus?.number || 'No bus assigned'}</Text>
             </Text>
             <Text style={styles.separator}>•</Text>
-            <Text style={styles.subtitle}>Route: {assignedBus.routeName}</Text>
+            <Text style={styles.subtitle}>Route: {assignedBus?.routeName || 'No route assigned'}</Text>
           </View>
         </View>
 
@@ -150,7 +150,7 @@ export default function DriverDashboard() {
                   </View>
                   <View style={styles.tripStat}>
                     <Text style={styles.tripStatLabel}>Speed</Text>
-                    <Text style={styles.tripStatValue}>{assignedBus.speed} km/h</Text>
+                    <Text style={styles.tripStatValue}>{assignedBus?.speed || 0} km/h</Text>
                   </View>
                 </View>
               </View>
@@ -167,7 +167,7 @@ export default function DriverDashboard() {
               </View>
               <View style={styles.statInfo}>
                 <Text style={styles.statValue}>
-                  {assignedBus.currentPassengers}/{assignedBus.capacity}
+                  {(assignedBus?.currentPassengers || 0)}/{assignedBus?.capacity || 0}
                 </Text>
                 <Text style={styles.statLabel}>Passengers</Text>
               </View>
@@ -181,7 +181,7 @@ export default function DriverDashboard() {
               </View>
               <View style={styles.statInfo}>
                 <Text style={styles.statValue}>
-                  {assignedBus.eta} min
+                  {assignedBus?.eta || 0} min
                 </Text>
                 <Text style={styles.statLabel}>Next Stop In</Text>
               </View>
@@ -273,7 +273,7 @@ export default function DriverDashboard() {
                             <View style={styles.approachingBadge}>
                               <Text style={styles.approachingText}>Approaching</Text>
                             </View>
-                            <Text style={styles.timelineItemEta}>~{assignedBus.eta} min away</Text>
+                            <Text style={styles.timelineItemEta}>~{assignedBus?.eta || 0} min away</Text>
                           </View>
                         )}
                       </View>
@@ -381,13 +381,13 @@ export default function DriverDashboard() {
                 </View>
                 <Text style={styles.nextStopLabel}>Next Stop</Text>
               </View>
-              <Text style={styles.nextStopName}>{assignedBus.nextStop.name}</Text>
+              <Text style={styles.nextStopName}>{assignedBus?.nextStop?.name || 'No stop assigned'}</Text>
               <Text style={styles.nextStopEta}>
-                Arriving in {assignedBus.eta} minutes
+                Arriving in {assignedBus?.eta || 0} minutes
               </Text>
               <View style={styles.nextStopFooter}>
                 <Text style={styles.nextStopPassengers}>
-                  <Text style={styles.nextStopPassengersValue}>{assignedBus.nextStop.passengersWaiting}</Text> passengers waiting
+                  <Text style={styles.nextStopPassengersValue}>{assignedBus?.nextStop?.passengersWaiting || 0}</Text> passengers waiting
                 </Text>
               </View>
             </View>

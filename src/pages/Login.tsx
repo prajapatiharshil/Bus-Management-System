@@ -81,22 +81,25 @@ export default function Login() {
 
     setIsLoading(true);
     try {
-      const success = await login(email, password, selectedRole);
+      const success = await login(email, password);
       if (success) {
-        console.log(`Welcome! Redirecting to ${roleConfig[selectedRole].title} Dashboard...`);
-        
-        // Redirect based on role
-        const roleRoutes: Record<UserRole, string> = {
-          passenger: 'Passenger',
-          driver: 'Driver',
-          conductor: 'Conductor',
-          depot: 'Depot',
-          authority: 'Authority',
-        };
-        
-        setTimeout(() => {
-          navigation.navigate(roleRoutes[selectedRole] as never);
-        }, 500);
+        // Get the actual user role from the auth store after successful login
+        const { user } = useAuthStore.getState();
+        if (user) {
+          console.log(`Welcome! Redirecting to ${roleConfig[user.role].title} Dashboard...`);
+          
+          // Redirect based on actual user role from authentication
+          const roleRoutes: Record<UserRole, string> = {
+            passenger: 'Passenger',
+            driver: 'Driver',
+            conductor: 'Conductor',
+            depot: 'Depot',
+            authority: 'Authority',
+          };
+          
+          // Navigate immediately without timeout since state is already updated
+          navigation.navigate(roleRoutes[user.role] as never);
+        }
       }
     } catch (error) {
       console.log('Login failed. Please try again.');

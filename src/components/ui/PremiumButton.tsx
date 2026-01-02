@@ -53,13 +53,13 @@ export const PremiumButton: React.FC<PremiumButtonProps> = ({
   const getSizeStyles = (): ViewStyle => {
     switch (size) {
       case 'sm':
-        return { height: 36, paddingHorizontal: 16, fontSize: 14 };
+        return { height: 36, paddingHorizontal: 16, borderRadius: 18 };
       case 'md':
-        return { height: 44, paddingHorizontal: 24, fontSize: 14 };
+        return { height: 44, paddingHorizontal: 24, borderRadius: 22 };
       case 'lg':
-        return { height: 52, paddingHorizontal: 32, fontSize: 16 };
+        return { height: 52, paddingHorizontal: 32, borderRadius: 26 };
       case 'xl':
-        return { height: 56, paddingHorizontal: 40, fontSize: 18 };
+        return { height: 56, paddingHorizontal: 40, borderRadius: 28 };
       case 'icon':
         return { height: 40, width: 40, paddingHorizontal: 0 };
       case 'icon-sm':
@@ -67,7 +67,7 @@ export const PremiumButton: React.FC<PremiumButtonProps> = ({
       case 'icon-lg':
         return { height: 48, width: 48, paddingHorizontal: 0 };
       default:
-        return { height: 44, paddingHorizontal: 24, fontSize: 14 };
+        return { height: 44, paddingHorizontal: 24, borderRadius: 22 };
     }
   };
 
@@ -103,7 +103,7 @@ export const PremiumButton: React.FC<PremiumButtonProps> = ({
         <>
           {leftIcon}
           {children && (
-            <Text style={[styles.text, { color: getTextColor(), fontSize: sizeStyles.fontSize }]}>
+            <Text style={[styles.text, { color: getTextColor() }]}>
               {children}
             </Text>
           )}

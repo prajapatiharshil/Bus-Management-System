@@ -20,7 +20,8 @@ export default function MyRoute() {
   const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>();
   const { buses, routes } = useBusStore();
   const assignedBus = buses[0];
-  const assignedRoute = routes.find(r => r.name === assignedBus.routeName) || routes[0];
+  const assignedRoute = assignedBus && routes ? routes.find(r => r.name === assignedBus.routeName) : null;
+  const routeToDisplay = assignedRoute || (routes && routes[0]) || { id: '', name: 'No route assigned', number: 'N/A', color: '#9ca3af', stops: [], totalDistance: 0, activeBuses: 0, avgDuration: 0 };
 
   return (
     <DashboardLayout>
@@ -42,13 +43,13 @@ export default function MyRoute() {
 
         <GlassCard variant="light" padding="lg" style={{ ...styles.card, backgroundColor: dashboardColors.card, borderColor: dashboardColors.cardBorder }}>
           <View style={styles.routeHeader}>
-            <View style={[styles.routeBadge, { backgroundColor: assignedRoute.color }]}>
-              <Text style={[styles.routeNumber, { color: '#fff' }]}>{assignedRoute.number}</Text>
+            <View style={[styles.routeBadge, { backgroundColor: routeToDisplay?.color || '#9ca3af' }]}>
+              <Text style={[styles.routeNumber, { color: '#fff' }]}>{routeToDisplay?.number || 'N/A'}</Text>
             </View>
             <View style={styles.routeInfo}>
-              <Text style={[styles.routeName, { color: dashboardColors.textPrimary }]}>{assignedRoute.name}</Text>
+              <Text style={[styles.routeName, { color: dashboardColors.textPrimary }]}>{routeToDisplay?.name || 'No route assigned'}</Text>
               <Text style={[styles.routeDetails, { color: dashboardColors.textSecondary }]}>
-                {assignedRoute.stops.length} stops • {assignedRoute.totalDistance} km
+                {(routeToDisplay?.stops?.length || 0)} stops • {(routeToDisplay?.totalDistance || 0)} km
               </Text>
             </View>
           </View>
@@ -60,17 +61,17 @@ export default function MyRoute() {
             <Text style={[styles.cardTitle, { color: dashboardColors.textPrimary }]}>Route Stops</Text>
           </View>
           <View style={styles.stopsList}>
-            {assignedRoute.stops.map((stop, index) => (
+            {routeToDisplay?.stops?.map((stop, index) => (
               <View key={stop.id} style={styles.stopItem}>
                 <View style={styles.stopMarker}>
                   <View style={[styles.stopDot, { backgroundColor: colors.success[500] }]} />
-                  {index < assignedRoute.stops.length - 1 && (
+                  {routeToDisplay?.stops && index < routeToDisplay.stops.length - 1 && (
                     <View style={[styles.stopConnector, { backgroundColor: dashboardColors.cardBorder }]} />
                   )}
                 </View>
                 <View style={styles.stopInfo}>
                   <Text style={[styles.stopName, { color: dashboardColors.textPrimary }]}>{stop.name}</Text>
-                  <Text style={[styles.stopAddress, { color: dashboardColors.textSecondary }]}>{stop.address}</Text>
+
                 </View>
               </View>
             ))}

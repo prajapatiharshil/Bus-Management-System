@@ -226,9 +226,8 @@ const Index = () => {
           onPress={handleLogin}
           style={styles.loginButton}
         >
-          <MaterialCommunityIcons name="login" size={24} color="#fff" />
           <Text style={styles.loginButtonText}>Get Started - Login</Text>
-          <Feather name="arrow-right" size={24} color="#fff" />
+          <MaterialCommunityIcons name="login" size={24} color="#fff" />
         </PremiumButton>
       </View>
     </ScrollView>

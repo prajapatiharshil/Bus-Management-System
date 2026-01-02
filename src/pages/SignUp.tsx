@@ -118,23 +118,27 @@ export default function SignUp() {
     try {
       const success = await signup(name, email, password, selectedRole);
       if (success) {
-        Alert.alert('Success', `Account created successfully! Welcome ${name}`, [
-          {
-            text: 'OK',
-            onPress: () => {
-              // Redirect based on role
-              const roleRoutes: Record<UserRole, string> = {
-                passenger: 'Passenger',
-                driver: 'Driver',
-                conductor: 'Conductor',
-                depot: 'Depot',
-                authority: 'Authority',
-              };
-              
-              navigation.navigate(roleRoutes[selectedRole] as never);
+        // Get the actual user role from the auth store after successful signup
+        const { user } = useAuthStore.getState();
+        if (user) {
+          Alert.alert('Success', `Account created successfully! Welcome ${name}`, [
+            {
+              text: 'OK',
+              onPress: () => {
+                // Redirect based on actual user role from authentication
+                const roleRoutes: Record<UserRole, string> = {
+                  passenger: 'Passenger',
+                  driver: 'Driver',
+                  conductor: 'Conductor',
+                  depot: 'Depot',
+                  authority: 'Authority',
+                };
+                
+                navigation.navigate(roleRoutes[user.role] as never);
+              }
             }
-          }
-        ]);
+          ]);
+        }
       }
     } catch (error: any) {
       Alert.alert('Error', error.message || 'Sign up failed. Please try again.');

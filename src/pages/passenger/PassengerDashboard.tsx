@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import { useNavigation, CommonActions } from '@react-navigation/native';
 import type { NavigationProp } from '@react-navigation/native';
@@ -32,8 +32,12 @@ const dashboardColors = {
 };
 
 export default function PassengerDashboard() {
-  const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>();
-  const { buses, routes } = useBusStore();
+  const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>()
+  const { buses, routes, loadBusData } = useBusStore();
+  
+  useEffect(() => {
+    loadBusData();
+  }, [loadBusData]);
   const [nearbyBuses] = useState(buses.filter(b => b.status === 'active').slice(0, 3));
 
   return (

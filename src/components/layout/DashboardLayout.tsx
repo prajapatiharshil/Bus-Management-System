@@ -39,17 +39,18 @@ const roleNavItems: Record<UserRole, NavItem[]> = {
   ],
   depot: [
     { icon: 'home', iconLib: MaterialCommunityIcons, label: 'Dashboard', screen: 'Depot' },
-    { icon: 'bus', iconLib: MaterialCommunityIcons, label: 'Fleet', screen: 'Fleet' },
+    { icon: 'bus', iconLib: MaterialCommunityIcons, label: 'Bus', screen: 'Bus' },
+    { icon: 'routes', iconLib: MaterialCommunityIcons, label: 'Route', screen: 'Route' },
     { icon: 'account-group', iconLib: MaterialCommunityIcons, label: 'Staff', screen: 'Staff' },
     { icon: 'wrench', iconLib: MaterialCommunityIcons, label: 'Maintenance', screen: 'Maintenance' },
     { icon: 'chart-bar', iconLib: MaterialCommunityIcons, label: 'Analytics', screen: 'Analytics' },
   ],
   authority: [
     { icon: 'home', iconLib: MaterialCommunityIcons, label: 'Command Center', screen: 'Authority' },
-    { icon: 'map', iconLib: MaterialCommunityIcons, label: 'Live Tracking', screen: 'Authority' },
-    { icon: 'clipboard-list', iconLib: MaterialCommunityIcons, label: 'Assignments', screen: 'Authority' },
-    { icon: 'ticket', iconLib: MaterialCommunityIcons, label: 'Booking', screen: 'Authority' },
-    { icon: 'trending-up', iconLib: MaterialCommunityIcons, label: 'Reports', screen: 'Authority' },
+    { icon: 'map', iconLib: MaterialCommunityIcons, label: 'Live Tracking', screen: 'AuthorityLiveTracking' },
+    { icon: 'clipboard-list', iconLib: MaterialCommunityIcons, label: 'Assignments', screen: 'AuthorityAssignments' },
+    { icon: 'ticket', iconLib: MaterialCommunityIcons, label: 'Booking', screen: 'AuthorityBooking' },
+    { icon: 'trending-up', iconLib: MaterialCommunityIcons, label: 'Reports', screen: 'AuthorityReports' },
     { icon: 'cog', iconLib: MaterialCommunityIcons, label: 'Settings', screen: 'Authority' },
   ],
 };
@@ -177,7 +178,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             <View style={styles.mobileMenuFooter}>
               <View style={styles.mobileUserInfo}>
                 {user.avatar ? (
-                  <Image source={{ uri: user.avatar }} style={styles.mobileUserAvatar} />
+                  <Image source={{ uri: user.avatar }} style={{ width: 32, height: 32, borderRadius: 16 }} />
                 ) : (
                   <View style={[styles.mobileUserIcon, { backgroundColor: config.accentColor }]}>
                     <IconComponent name={config.icon as any} size={24} color="#fff" />
@@ -212,7 +213,12 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             (item.screen === 'Passenger' && (activeRoute === 'Passenger' || activeRoute === 'TrackBus')) ||
             (item.screen === 'Driver' && (activeRoute === 'Driver' || activeRoute === 'MyRoute' || activeRoute === 'Schedule' || activeRoute === 'Emergency')) ||
             (item.screen === 'Conductor' && (activeRoute === 'Conductor' || activeRoute === 'IssueTicket' || activeRoute === 'Passengers' || activeRoute === 'Revenue' || activeRoute === 'VerifyTicket')) ||
-            (item.screen === 'Depot' && (activeRoute === 'Depot' || activeRoute === 'Fleet' || activeRoute === 'Staff' || activeRoute === 'Maintenance' || activeRoute === 'Analytics'));
+            (item.screen === 'Depot' && (activeRoute === 'Depot' || activeRoute === 'Bus' || activeRoute === 'Route' || activeRoute === 'Staff' || activeRoute === 'Maintenance' || activeRoute === 'Analytics')) ||
+            (item.screen === 'Authority' && (activeRoute === 'Authority')) ||
+            (item.screen === 'AuthorityLiveTracking' && (activeRoute === 'AuthorityLiveTracking')) ||
+            (item.screen === 'AuthorityAssignments' && (activeRoute === 'AuthorityAssignments')) ||
+            (item.screen === 'AuthorityBooking' && (activeRoute === 'AuthorityBooking')) ||
+            (item.screen === 'AuthorityReports' && (activeRoute === 'AuthorityReports'));
           return (
             <TouchableOpacity
               key={item.label}
@@ -367,12 +373,16 @@ const styles = StyleSheet.create({
   },
   bottomNavItem: {
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 4,
     flex: 1,
+    paddingVertical: 4,
   },
   bottomNavLabel: {
     fontSize: 10,
     fontWeight: '500',
     color: '#6b7280',
+    textAlign: 'center',
+    marginTop: 2,
   },
 });

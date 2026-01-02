@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { useNavigation, CommonActions } from '@react-navigation/native';
 import type { NavigationProp } from '@react-navigation/native';
@@ -36,8 +36,12 @@ const maintenanceAlerts = [
 ];
 
 export default function DepotDashboard() {
-  const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>();
-  const { buses, routes } = useBusStore();
+  const navigation = useNavigation<NavigationProp<Record<string, object | undefined>>>()
+  const { buses, routes, loadBusData } = useBusStore()
+  
+  useEffect(() => {
+    loadBusData();
+  }, [loadBusData]);
   const activeBuses = buses.filter(b => b.status === 'active').length;
   const idleBuses = buses.filter(b => b.status === 'idle').length;
   const maintenanceBuses = buses.filter(b => b.status === 'maintenance').length;

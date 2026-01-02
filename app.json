@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "City Transit Authority",
-    "slug": "city-transit-authority",
+    "name": "Smart Bus Management System",
+    "slug": "smart-bus",
     "version": "1.0.0",
     "orientation": "portrait",
     "entryPoint": "index.js",
@@ -30,11 +30,12 @@
     "web": {
       "favicon": "./public/favicon.ico"
     },
-    "scheme": "city-transit-authority",
+    "scheme": "bus-management",
     "extra": {
       "eas": {
-        "projectId": "fd9969f6-8864-44d6-a84e-e7897149b312"
+        "projectId": "133c3fd9-8d82-49f4-8da0-4ebd8f584074"
       }
-    }
+    },
+    "owner": "harpalsinh_project"
   }
 }

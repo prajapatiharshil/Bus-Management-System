@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useSpring, useTransform } from 'framer-motion';
+import React, { useEffect, useState, useRef } from 'react';
+import { Text, TextStyle, Animated } from 'react-native';
 
 interface AnimatedCounterProps {
   value: number;
@@ -7,31 +7,41 @@ interface AnimatedCounterProps {
   prefix?: string;
   suffix?: string;
   decimals?: number;
-  className?: string;
+  style?: TextStyle;
 }
 
 export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   value,
-  duration = 1,
+  duration = 1000,
   prefix = '',
   suffix = '',
   decimals = 0,
-  className = '',
+  style,
 }) => {
-  const spring = useSpring(0, { duration: duration * 1000 });
-  const display = useTransform(spring, (current) => {
-    const formatted = current.toFixed(decimals);
-    return `${prefix}${formatted}${suffix}`;
-  });
+  const [displayValue, setDisplayValue] = useState(value);
+  const animatedValue = useRef(new Animated.Value(value)).current;
 
   useEffect(() => {
-    spring.set(value);
-  }, [spring, value]);
+    animatedValue.setValue(displayValue);
+    Animated.timing(animatedValue, {
+      toValue: value,
+      duration: duration,
+      useNativeDriver: false,
+    }).start();
+
+    const listener = animatedValue.addListener(({ value: v }) => {
+      setDisplayValue(v);
+    });
+
+    return () => {
+      animatedValue.removeListener(listener);
+    };
+  }, [value, duration, animatedValue]);
 
   return (
-    <motion.span className={className}>
-      {display}
-    </motion.span>
+    <Text style={style}>
+      {prefix}{displayValue.toFixed(decimals)}{suffix}
+    </Text>
   );
 };
 

@@ -77,7 +77,7 @@ export default function Revenue() {
               <View key={item.method} style={[styles.revenueItem, { backgroundColor: 'rgba(255, 255, 255, 0.05)' }]}>
                 <View style={[styles.revenueItemIcon, { backgroundColor: `${item.color}20` }]}>
                   <MaterialCommunityIcons 
-                    name={item.method === 'Cash' ? 'cash' : item.method === 'Card' ? 'credit-card' : 'smartphone'} 
+                    name={item.method === 'Cash' ? 'cash' : item.method === 'Card' ? 'credit-card' : 'cellphone'} 
                     size={20} 
                     color={item.color} 
                   />
